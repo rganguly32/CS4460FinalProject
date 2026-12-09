@@ -1,0 +1,80 @@
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #222;
+    margin: 0;
+    background: #fff;
+}
+
+#main {
+    width: 960px;
+    margin: 24px auto;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 6px 0;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 12px 0;
+}
+
+/* Column (axis) titles above each set of boxes */
+.axis-title {
+    font-size: 14px;
+    font-weight: bold;
+    fill: #555;
+    text-anchor: middle;
+}
+
+/* The dark category boxes on each axis */
+.node-box {
+    fill: #333;
+}
+
+/* Category labels: name on the first line, count on the second */
+.node-label {
+    font-size: 12px;
+    fill: #222;
+}
+
+.node-label .count {
+    font-weight: bold;
+}
+
+/* White background behind the middle-axis labels so they stay readable over ribbons */
+.label-bg {
+    fill: #fff;
+    fill-opacity: 0.9;
+    rx: 3;
+}
+
+/* The flows between axes */
+.ribbon {
+    fill-opacity: 0.7;
+    stroke: none;
+}
+
+/* Legend below the chart */
+#legend {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    font-size: 13px;
+    color: #444;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-swatch {
+    width: 28px;
+    height: 12px;
+    border-radius: 2px;
+    opacity: 0.85;
+}

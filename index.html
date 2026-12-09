@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Social Media, Sleep, and Grades</title>
+    <link href="style.css" type="text/css" rel="stylesheet" />
+    <script src="https://d3js.org/d3.v5.min.js"></script>
+</head>
+
+<body>
+    <div id="main">
+        <h1>Heavy social media use goes with poor sleep and lower grades</h1>
+        <p class="subtitle">
+            Each ribbon is a group of students, colored by daily usage level.
+            Ribbon width = number of students (<span id="student-count"></span> students with a GPA).
+        </p>
+
+        <!-- The alluvial diagram is drawn into this SVG by main.js -->
+        <svg id="alluvial" width="960" height="560"></svg>
+
+        <!-- Legend for the usage colors (filled in by main.js) -->
+        <div id="legend"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
