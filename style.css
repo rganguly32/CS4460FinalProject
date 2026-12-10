@@ -21,6 +21,49 @@ h1 {
     margin: 0 0 12px 0;
 }
 
+/* Filter bar above the chart */
+#controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.control label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.control select,
+#resetButton {
+    font-size: 13px;
+    padding: 4px 6px;
+}
+
+#resetButton {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+/* Shown in the chart when no students match the filters */
+.empty-message {
+    font-size: 16px;
+    fill: #888;
+    text-anchor: middle;
+}
+
 /* Column (axis) titles above each set of boxes */
 .axis-title {
     font-size: 14px;
@@ -40,7 +83,7 @@ h1 {
     fill: #222;
 }
 
-.node-label .count {
+.node-label.count {
     font-weight: bold;
 }
 

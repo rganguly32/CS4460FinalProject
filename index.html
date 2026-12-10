@@ -13,8 +13,52 @@
         <h1>Heavy social media use goes with poor sleep and lower grades</h1>
         <p class="subtitle">
             Each ribbon is a group of students, colored by daily usage level.
-            Ribbon width = number of students (<span id="student-count"></span> students with a GPA).
+            Ribbon width = number of students (<span id="student-count"></span> students shown).
         </p>
+
+        <!-- Filters: each select calls onFilterChanged() in main.js, like Lab 4 -->
+        <div id="controls">
+            <div class="control">
+                <label for="middleSelect">Middle column</label>
+                <select id="middleSelect" onchange="onFilterChanged()">
+                    <option selected value="sleepQuality">Sleep quality</option>
+                    <option value="sleepHours">Sleep hours</option>
+                    <option value="stress">Perceived stress</option>
+                    <option value="mentalHealth">Mental health index</option>
+                </select>
+            </div>
+            <div class="control">
+                <label for="platformSelect">Platform</label>
+                <select id="platformSelect" onchange="onFilterChanged()">
+                    <option selected value="all">All platforms</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="Reddit">Reddit</option>
+                    <option value="X (Twitter)">X (Twitter)</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                </select>
+            </div>
+            <div class="control">
+                <label for="lateNightSelect">Late-night use</label>
+                <select id="lateNightSelect" onchange="onFilterChanged()">
+                    <option selected value="all">Everyone</option>
+                    <option value="yes">Uses social media late at night</option>
+                    <option value="no">Doesn't</option>
+                </select>
+            </div>
+            <div class="control">
+                <label for="levelSelect">Academic level</label>
+                <select id="levelSelect" onchange="onFilterChanged()">
+                    <option selected value="all">All levels</option>
+                    <option value="High School">High school</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                </select>
+            </div>
+            <button type="button" id="resetButton" onclick="resetFilters()">Reset</button>
+        </div>
 
         <!-- The alluvial diagram is drawn into this SVG by main.js -->
         <svg id="alluvial" width="960" height="560"></svg>
