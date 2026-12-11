@@ -1,8 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
 body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #222;
     margin: 0;
-    background: #fff;
+    background: #FBF3E1;
 }
 
 #main {
@@ -11,57 +13,26 @@ body {
 }
 
 h1 {
-    font-size: 22px;
-    margin: 0 0 6px 0;
+    flex: none;               
+    white-space: nowrap;    
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
 }
 
 .subtitle {
-    font-size: 13px;
-    color: #666;
-    margin: 0 0 12px 0;
+    flex: 0 1 300px;         
+    margin: 0 0 0 auto;       
+    padding-left: 22px;
+    border-left: 1px solid #b9b2a3;
+    font-size: 12px;
+    line-height: 1.4;
 }
 
-/* Filter bar above the chart */
-#controls {
-    display: flex;
-    align-items: flex-end;
-    gap: 18px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    background: #f4f4f4;
-    border-radius: 6px;
-}
-
-.control {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.control label {
-    font-size: 11px;
-    font-weight: bold;
-    color: #555;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.control select,
-#resetButton {
-    font-size: 13px;
-    padding: 4px 6px;
-}
-
-#resetButton {
-    margin-left: auto;
-    cursor: pointer;
-}
-
-/* Shown in the chart when no students match the filters */
-.empty-message {
-    font-size: 16px;
-    fill: #888;
-    text-anchor: middle;
+/* on narrower screens, let the title wrap again so nothing overflows */
+@media (max-width: 1150px) {
+    h1 { white-space: normal; flex: 1 1 auto; }
 }
 
 /* Column (axis) titles above each set of boxes */
@@ -83,7 +54,7 @@ h1 {
     fill: #222;
 }
 
-.node-label.count {
+.node-label .count {
     font-weight: bold;
 }
 
@@ -120,4 +91,53 @@ h1 {
     height: 12px;
     border-radius: 2px;
     opacity: 0.85;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 28px;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;  
+}
+
+.bg img { 
+    position: absolute; 
+    height: auto; 
+}
+
+.cloud1 { 
+    top: 110px; 
+    left: -40px;  
+    width: 300px; 
+}
+
+.cloud2 { 
+    top: 240px; 
+    right: -50px; 
+    width: 270px; 
+}
+
+.wave   { 
+    bottom: 0;  
+    left: 0;      
+    width: 100%; 
+}
+
+.phone-icon {
+    flex: none;
+    width: 70px;
+    height: auto;
+}
+
+#main { 
+    position: relative; 
+    z-index: 1; 
 }

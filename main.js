@@ -82,7 +82,7 @@ var MIDDLE_AXES = {
 var AXES = [USAGE_AXIS, MIDDLE_AXES.sleepQuality, GPA_AXIS];
 
 // Ribbon color comes from the first axis (usage level): low, medium, high
-var usageColors = ['#4C80D9', '#EDB536', '#DB5A5A'];
+var usageColors = ['#B4C6D0', '#304F6E', '#82A256'];
 var usageNames = ['Low usage', 'Medium usage', 'High usage'];
 
 // ---------- Layout parameters ----------

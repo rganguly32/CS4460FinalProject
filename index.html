@@ -10,11 +10,18 @@
 
 <body>
     <div id="main">
-        <h1>Heavy social media use goes with poor sleep and lower grades</h1>
-        <p class="subtitle">
-            Each ribbon is a group of students, colored by daily usage level.
-            Ribbon width = number of students (<span id="student-count"></span> students shown).
-        </p>
+
+        <div class="bg" aria-hidden="true">
+            <img class="cloud1" src="cloud1.png" alt="">
+            <img class="cloud2" src="cloud2.png" alt="">
+            <img class="wave"   src="wave.png"   alt="">
+        </div>
+
+        <header class="page-header">
+            <img class="phone-icon" src="iphone.png" alt="">
+            <h1>Heavy social media use goes <br> with poor sleep and lower grades</h1>
+            <p class="subtitle">Each ribbon follows a group of students from how much time they spend on social media, to how well they sleep, to their GPA. Wider ribbons mean more students.</p>
+        </header>
 
         <!-- Filters: each select calls onFilterChanged() in main.js, like Lab 4 -->
         <div id="controls">
