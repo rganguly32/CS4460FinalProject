@@ -15,15 +15,15 @@ body {
 h1 {
     flex: none;               
     white-space: nowrap;    
-    font-size: 24px;
+    font-size: 32px;
     font-weight: 600;
     letter-spacing: -0.01em;
     margin: 0;
 }
 
 .subtitle {
-    flex: 0 1 300px;         
-    margin: 0 0 0 auto;       
+    flex: 0 1 430px;         
+    margin: 0 0 0 20px;       
     padding-left: 22px;
     border-left: 1px solid #b9b2a3;
     font-size: 12px;
@@ -140,4 +140,81 @@ h1 {
 #main { 
     position: relative; 
     z-index: 1; 
+}
+
+#controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px 34px;               /* space between filter groups */
+    padding: 8px 28px 12px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;                     /* space between label and box */
+}
+
+.control label {
+    font-size: 14px;              /* was 11px: bigger labels */
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6d675a;               /* soft warm gray instead of near-black */
+}
+
+.control select {
+    font-family: inherit;
+    font-size: 13px;
+    color: #444;
+    width: auto;                 
+    min-width: 100px;
+    height: 26px;                
+    padding: 0 30px 0 10px;
+    background-color: #fff;
+    border: 1px solid #c9c4b6;   
+    border-radius: 5px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%239a9588' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.control select:hover { 
+    border-color: #aaa493; 
+}
+
+.control select:focus-visible { 
+    outline: 2px solid #8aa07a; 
+    outline-offset: 1px; 
+}
+
+#resetButton {
+    margin-left: auto;              
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0b4fa8;            
+    background: #d9e5fb;   
+    border: 0;
+    border-radius: 8px;
+    padding: 4px 24px;       
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#resetButton:hover  { 
+    background: #c8d9f8; 
+}
+
+#resetButton:active { 
+    background: #b8cdf4; 
+}
+
+#resetButton:focus-visible { 
+    outline: 2px solid #0b4fa8; 
+    outline-offset: 2px; 
 }
