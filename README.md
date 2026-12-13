@@ -26,6 +26,5 @@ If changes don't show up, hard-refresh with Cmd+Shift+R (Mac) or Ctrl+Shift+R (W
 
 ## Data source
 
-Social media impact on life dataset, Kaggle. TODO: add the dataset title, author, and URL.
-
-85 of the 4,500 students have no GPA and are left out of the diagram, leaving 4,415.
+Social media impact on life dataset by Harish Yadav on Kaggle. 
+https://www.kaggle.com/datasets/harishyadav0506/impact-of-social-media-on-life 
