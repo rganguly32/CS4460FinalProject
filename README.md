@@ -1,5 +1,5 @@
 # CS4460FinalProject
-CS 4460 Lab 6: an alluvial diagram of how daily social media use, sleep quality, and GPA relate, built with D3 v5 (the version used in the labs).
+CS 4460 Lab 6: an alluvial diagram of how daily social media use, sleep quality, and GPA relate, built with D3 v5.
 
 ## Running the code
 
