@@ -123,6 +123,10 @@ var emptyMessage = chartG.append('text')
     .attr('display', 'none')
     .text('No students match these filters');
 
+// Tooltip div that is hidden until a ribbon is hovered (like Lab 3)
+var tooltip = d3.select('body').append('div')
+    .attr('class', 'tooltip');
+
 
 // ---------- 2. Data preprocessing ----------
 // Converts each CSV row; blank values become null so those students can be skipped.
@@ -199,6 +203,7 @@ function computeLayout(students) {
             key: ribbonKey,
             cats: ribbonKey.split('-').map(Number), // category index on each axis
             count: counts[ribbonKey],
+            percent: counts[ribbonKey] / total, // share of the students shown
             y0: [],  // top edge of the ribbon at each axis (filled in below)
             y1: []   // bottom edge of the ribbon at each axis
         });
@@ -297,11 +302,47 @@ function ribbonPath(r) {
 // ---------- 5. Drawing ----------
 // Label text for a box, e.g. "1,565 (35%)"
 function countText(d) {
-    return d.count.toLocaleString() + ' (' + Math.round(d.percent * 100) + '%)';
+    return d.count.toLocaleString() + ' (' + percentText(d.percent) + ')';
+}
+
+// Whole percent, but very small groups say "<1%" instead of "0%"
+function percentText(p) {
+    return p > 0 && p < 0.01 ? '<1%' : Math.round(p * 100) + '%';
+}
+
+// Details on demand: highlight the hovered ribbon, fade the others (style.css),
+// and list the ribbon's category on each axis in the tooltip
+function onRibbonOver(d) {
+    ribbonLayer.classed('hovering', true);
+    d3.select(this).classed('hovered', true);
+
+    tooltip.html('');
+    tooltip.append('div')
+        .attr('class', 'tooltip-count')
+        .text(d.count.toLocaleString() + (d.count === 1 ? ' student' : ' students') +
+            ' (' + percentText(d.percent) + ' of those shown)');
+    AXES.forEach(function (axis, i) {
+        tooltip.append('div').text(axis.title + ': ' + axis.categories[d.cats[i]]);
+    });
+
+    onRibbonMove();
+    tooltip.style('opacity', 1);
+}
+
+// Keep the tooltip next to the mouse
+function onRibbonMove() {
+    tooltip
+        .style('left', (d3.event.pageX + 12) + 'px')
+        .style('top', (d3.event.pageY + 12) + 'px');
+}
+
+function onRibbonOut() {
+    ribbonLayer.classed('hovering', false);
+    d3.select(this).classed('hovered', false);
+    tooltip.style('opacity', 0);
 }
 
 function drawAlluvial(layout) {
-    d3.select('#student-count').text(layout.total.toLocaleString());
     emptyMessage.attr('display', layout.total === 0 ? null : 'none');
 
     // --- Axis titles (the middle one changes with the dropdown) ---
@@ -328,7 +369,10 @@ function drawAlluvial(layout) {
         .attr('class', 'ribbon')
         .attr('d', ribbonPath)
         .attr('fill', function (d) { return usageColors[d.cats[0]]; })
-        .style('opacity', 0);
+        .style('opacity', 0)
+        .on('mouseover', onRibbonOver)
+        .on('mousemove', onRibbonMove)
+        .on('mouseout', onRibbonOut);
 
     // Existing ribbons move smoothly to their new shape
     ribbonsEnter.merge(ribbons)
@@ -339,6 +383,7 @@ function drawAlluvial(layout) {
 
     // Ribbons with no students left fade out
     ribbons.exit()
+        .style('pointer-events', 'none')
         .transition()
         .duration(duration)
         .style('opacity', 0)

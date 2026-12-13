@@ -69,6 +69,41 @@ h1 {
 .ribbon {
     fill-opacity: 0.7;
     stroke: none;
+    cursor: pointer;
+    transition: fill-opacity 0.15s;
+}
+
+/* While one ribbon is hovered, fade the rest so its full path stands out */
+.hovering .ribbon {
+    fill-opacity: 0.2;
+}
+
+.hovering .ribbon.hovered {
+    fill-opacity: 1;
+}
+
+/* Let the mouse reach ribbons that run underneath the labels */
+.label {
+    pointer-events: none;
+}
+
+/* Details shown next to the mouse while hovering a ribbon */
+.tooltip {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+    background: #fff;
+    border: 1px solid #c9c4b6;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.tooltip-count {
+    font-weight: bold;
 }
 
 /* Legend below the chart */
