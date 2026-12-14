@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Social Media, Sleep, and Grades</title>
+    <title>Social Media, Sleep, and Scores</title>
     <link href="style.css" type="text/css" rel="stylesheet" />
     <script src="https://d3js.org/d3.v5.min.js"></script>
 </head>
@@ -23,7 +23,7 @@
             <p class="subtitle">Heavy social media use goes with poor sleep and lower grades. Each ribbon follows a group of students from how much time they spend on social media, to how well they sleep, to their GPA. Wider ribbons mean more students.</p>
         </header>
 
-        <!-- Filters: each select calls onFilterChanged() in main.js, like Lab 4 -->
+        <!-- Filters -->
         <div id="controls">
             <div class="control">
                 <label for="middleSelect">Middle column</label>
@@ -67,10 +67,10 @@
             <button type="button" id="resetButton" onclick="resetFilters()">Reset</button>
         </div>
 
-        <!-- The alluvial diagram is drawn into this SVG by main.js -->
+        <!-- Alluvial diagram, drawn by main.js -->
         <svg id="alluvial" width="960" height="560"></svg>
 
-        <!-- Legend for the usage colors (filled in by main.js) -->
+        <!-- Legend, filled in by main.js -->
         <div id="legend"></div>
     </div>
 

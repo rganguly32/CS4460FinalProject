@@ -1,20 +1,6 @@
-/******************************************
- Alluvial diagram: Daily usage -> (middle variable) -> GPA
- Data: Social_media_impact_on_life.csv (Kaggle)
-
- Structure:
-   1. Axis configuration  - which variables are columns and how students are binned
-   2. Data preprocessing  - converts CSV strings to numbers
-   3. Filters             - onFilterChanged() reads the dropdowns and redraws (like Lab 4)
-   4. computeLayout       - groups students into ribbons and computes positions
-   5. drawAlluvial        - draws ribbons, boxes, and labels (enter -> update -> exit)
-******************************************/
-
-// ---------- 1. Axis configuration ----------
-// Each axis is one column of the diagram. Categories are listed top to bottom,
-// "better" outcomes on top. bin(d) returns the category index a student falls
-// into, or null if the student has no value for that variable.
-
+// Axis configuration
+// Each axis is one column of the diagram. 
+// bin(d) returns the index of the category a student falls into, or null if the value is missing.
 var USAGE_AXIS = {
     title: 'Daily usage',
     categories: ['Low (<4 h)', 'Medium (4–7 h)', 'High (7+ h)'],
@@ -57,7 +43,6 @@ var MIDDLE_AXES = {
         }
     },
     stress: {
-        // Standard Perceived Stress Scale ranges (score 0–40)
         title: 'Perceived stress',
         categories: ['Low (0–13)', 'Moderate (14–26)', 'High (27–40)'],
         bin: function (d) {
@@ -78,14 +63,14 @@ var MIDDLE_AXES = {
     }
 };
 
-// The current columns, left to right. The middle one changes with the dropdown.
+// The current columns, left to right
 var AXES = [USAGE_AXIS, MIDDLE_AXES.sleepQuality, GPA_AXIS];
 
-// Ribbon color comes from the first axis (usage level): low, medium, high
+// Ribbons are colored by usage level
 var usageColors = ['#F4CF6B', '#E57F3A', '#7F1F36'];
 var usageNames = ['Low usage', 'Medium usage', 'High usage'];
 
-// ---------- Layout parameters ----------
+// Layout parameters
 var svg = d3.select('#alluvial');
 var svgWidth = +svg.attr('width');
 var svgHeight = +svg.attr('height');
@@ -94,17 +79,15 @@ var padding = { t: 40, r: 150, b: 10, l: 150 };
 var chartWidth = svgWidth - padding.l - padding.r;
 var chartHeight = svgHeight - padding.t - padding.b;
 
-var nodeWidth = 24;     // width of the dark category boxes
-var nodePadding = 14;   // vertical gap between boxes on the same axis
-var duration = 750;     // length of transitions in ms
+var nodeWidth = 24;
+var nodePadding = 14;
+var duration = 750;
 
-// x position (left edge of the box) for each axis: axis 0 at the left edge,
-// the last axis at the right edge
+// Spaces the axes evenly across the chart
 var xScale = d3.scaleLinear()
     .domain([0, AXES.length - 1])
     .range([0, chartWidth - nodeWidth]);
 
-// Size of the white box behind the middle-column labels
 var labelBoxWidth = 118;
 var labelBoxHeight = 34;
 
@@ -123,13 +106,13 @@ var emptyMessage = chartG.append('text')
     .attr('display', 'none')
     .text('No students match these filters');
 
-// Tooltip div that is hidden until a ribbon is hovered (like Lab 3)
+// Tooltip, hidden until a ribbon is hovered over
 var tooltip = d3.select('body').append('div')
     .attr('class', 'tooltip');
 
 
-// ---------- 2. Data preprocessing ----------
-// Converts each CSV row; blank values become null so those students can be skipped.
+// Data preprocessing
+// Converts each CSV row to numbers; blank values become null
 function dataPreprocessor(row) {
     return {
         id: row.Student_ID,
@@ -146,20 +129,18 @@ function dataPreprocessor(row) {
 }
 
 
-// ---------- 3. Filters ----------
+// Filters
 var allStudents;
 
-// Called by every dropdown (onchange in index.html)
+// Applies the dropdown choices and redraws the chart
 function onFilterChanged() {
     var middle = d3.select('#middleSelect').property('value');
     var platform = d3.select('#platformSelect').property('value');
     var lateNight = d3.select('#lateNightSelect').property('value');
     var level = d3.select('#levelSelect').property('value');
 
-    // Swap the middle column
     AXES[1] = MIDDLE_AXES[middle];
 
-    // Keep only students that match every filter
     var filtered = allStudents.filter(function (d) {
         if (platform !== 'all' && d.platform !== platform) return false;
         if (lateNight === 'yes' && !d.lateNight) return false;
@@ -171,19 +152,17 @@ function onFilterChanged() {
     drawAlluvial(computeLayout(filtered));
 }
 
-// Called by the Reset button: put every dropdown back to its first option
+// Puts every dropdown back to its first option
 function resetFilters() {
     d3.selectAll('#controls select').property('selectedIndex', 0);
     onFilterChanged();
 }
 
 
-// ---------- 4. Layout ----------
-// Groups students by their category on every axis. Each unique combination
-// (e.g. High usage -> Poor sleep -> Under 3.0) becomes one ribbon.
+// Layout
+// Groups students by their category on every axis
 function computeLayout(students) {
-    // Count students per combination of categories, keyed like "2-2-1".
-    // Students missing a value on any axis (e.g. no stress score) are skipped.
+    // Count students per combination, skipping those with missing values
     var counts = {};
     var total = 0;
     for (var s = 0; s < students.length; s++) {
@@ -201,30 +180,28 @@ function computeLayout(students) {
     for (var ribbonKey in counts) {
         ribbons.push({
             key: ribbonKey,
-            cats: ribbonKey.split('-').map(Number), // category index on each axis
+            cats: ribbonKey.split('-').map(Number),
             count: counts[ribbonKey],
-            percent: counts[ribbonKey] / total, // share of the students shown
-            y0: [],  // top edge of the ribbon at each axis (filled in below)
-            y1: []   // bottom edge of the ribbon at each axis
+            percent: counts[ribbonKey] / total,
+            y0: [],
+            y1: []
         });
     }
 
-    // Pixels per student. The axis with the most categories decides how much
-    // space is lost to padding, so every column has the same total height.
+    // Pixels per student, after leaving room for the gaps between boxes
     var maxCategories = d3.max(AXES, function (a) { return a.categories.length; });
     var k = total > 0 ? (chartHeight - nodePadding * (maxCategories - 1)) / total : 0;
 
+    // Position the boxes on each axis and stack the ribbons inside them
     var nodes = [];
 
     AXES.forEach(function (axis, i) {
         var y = 0;
 
         axis.categories.forEach(function (label, j) {
-            // Ribbons passing through this box
             var inNode = ribbons.filter(function (r) { return r.cats[i] === j; });
 
-            // Order ribbons inside the box: by usage first so colors stay
-            // together, then by the other axes to reduce crossings.
+            // Order ribbons so colors stay together and fewer cross
             var sortAxes = d3.range(AXES.length).filter(function (a) { return a !== i; });
             inNode.sort(function (a, b) {
                 for (var t = 0; t < sortAxes.length; t++) {
@@ -234,7 +211,6 @@ function computeLayout(students) {
                 return 0;
             });
 
-            // Number of students in this box
             var count = 0;
             for (var c = 0; c < inNode.length; c++) {
                 count += inNode[c].count;
@@ -251,7 +227,6 @@ function computeLayout(students) {
             };
             nodes.push(node);
 
-            // Stack the ribbon slices inside this box
             var sliceY = node.y0;
             inNode.forEach(function (r) {
                 r.y0[i] = sliceY;
@@ -259,7 +234,6 @@ function computeLayout(students) {
                 sliceY = r.y1[i];
             });
 
-            // Skip the gap for empty categories so boxes don't float apart
             if (count > 0) y = node.y1 + nodePadding;
         });
     });
@@ -267,29 +241,25 @@ function computeLayout(students) {
     return { total: total, nodes: nodes, ribbons: ribbons };
 }
 
-// Builds the SVG path "d" string for one ribbon, using the path commands
-// from Lab 1: M = move to, C = cubic curve, L = line to, Z = close.
-// The ribbon runs along its top edge from the first axis to the last,
-// then back along its bottom edge, with an S-curve between each pair of axes.
+// Builds the SVG path for one ribbon
 function ribbonPath(r) {
     var n = AXES.length;
 
-    // Top edge, left to right
+    // Top edge
     var d = 'M' + (xScale(0) + nodeWidth) + ',' + r.y0[0];
     for (var i = 0; i < n - 1; i++) {
-        var xa = xScale(i) + nodeWidth;   // right edge of this box
-        var xb = xScale(i + 1);           // left edge of the next box
-        var xm = (xa + xb) / 2;           // control points halfway between
+        var xa = xScale(i) + nodeWidth;
+        var xb = xScale(i + 1);
+        var xm = (xa + xb) / 2;
         d += ' C' + xm + ',' + r.y0[i] + ' ' + xm + ',' + r.y0[i + 1] + ' ' + xb + ',' + r.y0[i + 1];
-        // Pass straight through a middle box
         if (i + 1 < n - 1) d += ' L' + (xb + nodeWidth) + ',' + r.y0[i + 1];
     }
 
-    // Down the right end, then the bottom edge, right to left
+    // Bottom edge
     d += ' L' + xScale(n - 1) + ',' + r.y1[n - 1];
     for (var j = n - 1; j > 0; j--) {
-        var xr = xScale(j);                 // left edge of this box
-        var xl = xScale(j - 1) + nodeWidth; // right edge of the previous box
+        var xr = xScale(j);
+        var xl = xScale(j - 1) + nodeWidth;
         var xm2 = (xl + xr) / 2;
         if (j < n - 1) d += ' L' + xr + ',' + r.y1[j];
         d += ' C' + xm2 + ',' + r.y1[j] + ' ' + xm2 + ',' + r.y1[j - 1] + ' ' + xl + ',' + r.y1[j - 1];
@@ -299,19 +269,17 @@ function ribbonPath(r) {
 }
 
 
-// ---------- 5. Drawing ----------
-// Label text for a box, e.g. "1,565 (35%)"
+// Drawing
+// Label text for a box
 function countText(d) {
     return d.count.toLocaleString() + ' (' + percentText(d.percent) + ')';
 }
 
-// Whole percent, but very small groups say "<1%" instead of "0%"
 function percentText(p) {
     return p > 0 && p < 0.01 ? '<1%' : Math.round(p * 100) + '%';
 }
 
-// Details on demand: highlight the hovered ribbon, fade the others (style.css),
-// and list the ribbon's category on each axis in the tooltip
+// On hover, highlight the ribbon and describe it in the tooltip
 function onRibbonOver(d) {
     ribbonLayer.classed('hovering', true);
     d3.select(this).classed('hovered', true);
@@ -329,23 +297,25 @@ function onRibbonOver(d) {
     tooltip.style('opacity', 1);
 }
 
-// Keep the tooltip next to the mouse
+// Keeps the tooltip next to the mouse
 function onRibbonMove() {
     tooltip
         .style('left', (d3.event.pageX + 12) + 'px')
         .style('top', (d3.event.pageY + 12) + 'px');
 }
 
+// Hides the tooltip and clears the highlight
 function onRibbonOut() {
     ribbonLayer.classed('hovering', false);
     d3.select(this).classed('hovered', false);
     tooltip.style('opacity', 0);
 }
 
+// Draws or updates the whole chart from the computed layout
 function drawAlluvial(layout) {
     emptyMessage.attr('display', layout.total === 0 ? null : 'none');
 
-    // --- Axis titles (the middle one changes with the dropdown) ---
+    // Axis titles
     var titles = chartG.selectAll('.axis-title')
         .data(AXES);
 
@@ -359,11 +329,10 @@ function drawAlluvial(layout) {
 
     titles.exit().remove();
 
-    // --- Ribbons: enter -> update -> exit, keyed by category combination ---
+    // Ribbon animation
     var ribbons = ribbonLayer.selectAll('.ribbon')
         .data(layout.ribbons, function (d) { return d.key; });
 
-    // New ribbons start invisible in their final shape, then fade in
     var ribbonsEnter = ribbons.enter()
         .append('path')
         .attr('class', 'ribbon')
@@ -374,14 +343,12 @@ function drawAlluvial(layout) {
         .on('mousemove', onRibbonMove)
         .on('mouseout', onRibbonOut);
 
-    // Existing ribbons move smoothly to their new shape
     ribbonsEnter.merge(ribbons)
         .transition()
         .duration(duration)
         .attr('d', ribbonPath)
         .style('opacity', 1);
 
-    // Ribbons with no students left fade out
     ribbons.exit()
         .style('pointer-events', 'none')
         .transition()
@@ -389,7 +356,7 @@ function drawAlluvial(layout) {
         .style('opacity', 0)
         .remove();
 
-    // --- Category boxes: one group per box with a rect and a label ---
+    // Category boxes
     var nodes = nodeLayer.selectAll('.node')
         .data(layout.nodes, function (d) { return d.key; });
 
@@ -402,9 +369,6 @@ function drawAlluvial(layout) {
         .attr('x', function (d) { return d.x; })
         .attr('width', nodeWidth);
 
-    // Label group: a white background rect and two lines of text.
-    // The group is placed at the middle of the box; everything inside is
-    // positioned relative to that point.
     var labelEnter = nodesEnter.append('g').attr('class', 'label');
     labelEnter.append('rect')
         .attr('class', 'label-bg')
@@ -434,8 +398,7 @@ function drawAlluvial(layout) {
 
     var lastAxis = AXES.length - 1;
 
-    // Label text. First axis: labels to the left. Every other axis: to the right.
-    // (select, not selectAll, so each text gets its box's updated data)
+    // First-axis labels sit to the left of their box, all others to the right
     function labelAnchor(d) { return d.axis === 0 ? 'end' : 'start'; }
 
     nodeGroups.select('.name')
@@ -446,13 +409,12 @@ function drawAlluvial(layout) {
         .attr('text-anchor', labelAnchor)
         .text(countText);
 
-    // Middle axes sit on top of ribbons, so only their labels get the white box
+    // Only middle labels sit on top of ribbons, so only they need a background
     nodeGroups.select('.label-bg')
         .attr('display', function (d) {
             return d.axis > 0 && d.axis < lastAxis ? null : 'none';
         });
 
-    // Move each label next to the middle of its box
     nodeGroups.select('.label')
         .transition()
         .duration(duration)
@@ -464,7 +426,7 @@ function drawAlluvial(layout) {
 }
 
 
-// ---------- Legend ----------
+// Legend
 var legendItems = d3.select('#legend')
     .selectAll('.legend-item')
     .data(usageNames)
@@ -480,9 +442,8 @@ legendItems.append('span')
     .text(function (d) { return d; });
 
 
-// ---------- Load data and draw ----------
+// Load data and draw
 d3.csv('Social_media_impact_on_life.csv', dataPreprocessor).then(function (data) {
     allStudents = data;
-    // Draw using the dropdowns' starting values (everyone, sleep quality)
     onFilterChanged();
 });

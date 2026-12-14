@@ -13,8 +13,8 @@ body {
 }
 
 h1 {
-    flex: none;               
-    white-space: nowrap;    
+    flex: none;
+    white-space: nowrap;
     font-size: 32px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -22,18 +22,14 @@ h1 {
 }
 
 .subtitle {
-    flex: 0 1 430px;         
-    margin: 0 0 0 20px;       
+    flex: 0 1 430px;
+    margin: 0 0 0 20px;
     padding-left: 22px;
     border-left: 1px solid #b9b2a3;
     font-size: 12px;
     line-height: 1.4;
 }
 
-/* on narrower screens, let the title wrap again so nothing overflows */
-@media (max-width: 1150px) {
-    h1 { white-space: normal; flex: 1 1 auto; }
-}
 
 /* Column (axis) titles above each set of boxes */
 .axis-title {
@@ -48,17 +44,13 @@ h1 {
     fill: #333;
 }
 
-/* Category labels: name on the first line, count on the second */
+/* Category labels */
 .node-label {
     font-size: 12px;
     fill: #222;
 }
 
-.node-label .count {
-    font-weight: bold;
-}
-
-/* White background behind the middle-axis labels so they stay readable over ribbons */
+/* Keeps the middle labels readable over the ribbons */
 .label-bg {
     fill: #fff;
     fill-opacity: 0.9;
@@ -73,7 +65,7 @@ h1 {
     transition: fill-opacity 0.15s;
 }
 
-/* While one ribbon is hovered, fade the rest so its full path stands out */
+/* Fade the other ribbons while one is hovered */
 .hovering .ribbon {
     fill-opacity: 0.2;
 }
@@ -87,7 +79,7 @@ h1 {
     pointer-events: none;
 }
 
-/* Details shown next to the mouse while hovering a ribbon */
+/* Tooltip */
 .tooltip {
     position: absolute;
     z-index: 2;
@@ -128,6 +120,7 @@ h1 {
     opacity: 0.85;
 }
 
+/* Title, icon, and subtitle */
 .page-header {
     display: flex;
     align-items: center;
@@ -135,35 +128,36 @@ h1 {
     padding: 18px 28px;
 }
 
+/* Background clouds and waves */
 .bg {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    pointer-events: none;  
+    pointer-events: none;
 }
 
-.bg img { 
-    position: absolute; 
-    height: auto; 
+.bg img {
+    position: absolute;
+    height: auto;
 }
 
-.cloud1 { 
-    top: 110px; 
-    left: -40px;  
-    width: 300px; 
+.cloud1 {
+    top: 110px;
+    left: -40px;
+    width: 300px;
 }
 
-.cloud2 { 
-    top: 240px; 
-    right: -50px; 
-    width: 270px; 
+.cloud2 {
+    top: 240px;
+    right: -50px;
+    width: 270px;
 }
 
-.wave   { 
-    bottom: 0;  
-    left: 0;      
-    width: 100%; 
+.wave   {
+    bottom: 0;
+    left: 0;
+    width: 100%;
 }
 
 .phone-icon {
@@ -172,43 +166,44 @@ h1 {
     height: auto;
 }
 
-#main { 
-    position: relative; 
-    z-index: 1; 
+#main {
+    position: relative;
+    z-index: 1;
 }
 
+/* Filter dropdowns and reset button */
 #controls {
     display: flex;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 14px 34px;               /* space between filter groups */
+    gap: 14px 34px;
     padding: 8px 28px 12px;
 }
 
 .control {
     display: flex;
     flex-direction: column;
-    gap: 6px;                     /* space between label and box */
+    gap: 6px;
 }
 
 .control label {
-    font-size: 14px;              /* was 11px: bigger labels */
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #6d675a;               /* soft warm gray instead of near-black */
+    color: #6d675a;
 }
 
 .control select {
     font-family: inherit;
     font-size: 13px;
     color: #444;
-    width: auto;                 
+    width: auto;
     min-width: 100px;
-    height: 26px;                
+    height: 26px;
     padding: 0 30px 0 10px;
     background-color: #fff;
-    border: 1px solid #c9c4b6;   
+    border: 1px solid #c9c4b6;
     border-radius: 5px;
     cursor: pointer;
     -webkit-appearance: none;
@@ -218,38 +213,38 @@ h1 {
     background-position: right 10px center;
 }
 
-.control select:hover { 
-    border-color: #aaa493; 
+.control select:hover {
+    border-color: #aaa493;
 }
 
-.control select:focus-visible { 
-    outline: 2px solid #8aa07a; 
-    outline-offset: 1px; 
+.control select:focus-visible {
+    outline: 2px solid #8aa07a;
+    outline-offset: 1px;
 }
 
 #resetButton {
-    margin-left: auto;              
+    margin-left: auto;
     font-family: inherit;
     font-size: 15px;
     font-weight: 500;
-    color: #0b4fa8;            
-    background: #d9e5fb;   
+    color: #0b4fa8;
+    background: #d9e5fb;
     border: 0;
     border-radius: 8px;
-    padding: 4px 24px;       
+    padding: 4px 24px;
     cursor: pointer;
     transition: background 0.15s;
 }
 
-#resetButton:hover  { 
-    background: #c8d9f8; 
+#resetButton:hover  {
+    background: #c8d9f8;
 }
 
-#resetButton:active { 
-    background: #b8cdf4; 
+#resetButton:active {
+    background: #b8cdf4;
 }
 
-#resetButton:focus-visible { 
-    outline: 2px solid #0b4fa8; 
-    outline-offset: 2px; 
+#resetButton:focus-visible {
+    outline: 2px solid #0b4fa8;
+    outline-offset: 2px;
 }
